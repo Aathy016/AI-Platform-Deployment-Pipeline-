@@ -1,77 +1,72 @@
-Here’s your clean, single-copy README.md — no clutter, perfectly formatted, recruiter-ready 👇
+# 🚀 AI Platform Deployment Pipeline with Self-Healing
 
-# 🚀 AI Platform Deployment Pipeline
-
-> 🚨 Monitor. Predict. Heal. — AI-powered observability for modern systems.
-
-An end-to-end **AI-powered monitoring and self-healing platform** that tracks system health, analyzes logs, predicts failures, and visualizes everything in real time.
+An end-to-end AI-powered system that monitors APIs, predicts failures, visualizes system health, and performs automatic self-healing actions.
 
 ---
 
-## 🌟 Overview
+## 🌟 Features
 
-This project simulates a **production-grade DevOps monitoring system** where:
+### 🔍 Monitoring
+- Real-time API health tracking
+- Request & error metrics
+- System uptime monitoring
 
-- 📊 System metrics are tracked live  
-- 🧠 AI predicts failures from logs  
-- 📜 Logs are analyzed dynamically  
-- 🚨 Alerts are triggered on errors  
-- 📈 Trends are visualized in real time  
+### 🧠 AI Prediction
+- Predicts system issues from logs/messages
+- Returns severity levels & confidence scores
 
----
+### 📊 Dashboard (Streamlit)
+- Live system metrics
+- Error alerts & health status
+- Request latency trends
+- Prediction history tracking
+- System logs visualization
 
-## 🧠 Key Features
-
-### 🔍 Monitoring & Observability
-- Real-time API status tracking  
-- Request & error metrics  
-- System uptime monitoring  
-
-### 📊 Live Dashboard (Streamlit)
-- Auto-refresh (real-time feel)  
-- Interactive latency charts 📈  
-- Clean UI with status indicators  
-
-### 🧠 AI Prediction Engine
-- Predicts issues from logs/messages  
-- Outputs:
-  - Prediction
-  - Severity
-  - Confidence score  
-
-### 📜 Log Intelligence
-- Live log streaming  
-- Error / Warning highlighting  
-- Reverse chronological logs  
-
-### 🚨 Alert System
-- Dynamic alert banner  
-- Tracks system failures  
-
-### ⚡ Performance Tracking
-- API latency measurement  
-- Historical request tracking  
+### 🔁 Self-Healing System
+- Automatically detects:
+  - High error rates
+  - API failures
+- Triggers recovery actions:
+  - Restart scripts
+  - Alert logs
+- Modular and extendable (`self_heal.py`)
 
 ---
 
-## 🏗️ Architecture
+## 🏗️ Project Structure
 
 
-User → Streamlit Dashboard → FastAPI Backend → AI Model
-↓
-Logs + Metrics
+ai-platform-deployment/
+│
+├── app/
+│ ├── main.py # FastAPI backend
+│ ├── model.py # AI prediction logic
+│ ├── self_heal.py # Self-healing engine 🔥
+│
+├── dashboard.py # Streamlit UI
+├── requirements.txt
+├── Dockerfile
+├── README.md
 
 
 ---
 
-## 🛠️ Tech Stack
+## ⚙️ Tech Stack
 
-- **Backend:** FastAPI  
-- **Frontend:** Streamlit  
-- **Language:** Python  
-- **Data Handling:** Pandas  
-- **Real-time UI:** streamlit-autorefresh  
-- **DevOps Ready:** Docker (extendable)  
+- **Backend:** FastAPI
+- **Frontend:** Streamlit
+- **AI Logic:** Python (custom model)
+- **Monitoring:** Custom metrics API
+- **Automation:** Self-healing scripts
+- **DevOps Ready:** Docker, CI/CD compatible
+
+---
 
 
 
+📈 Future Improvements
+Kubernetes auto-restart integration
+Prometheus + Grafana monitoring
+Real ML model instead of rule-based
+Alert system (Slack/Email)
+Distributed microservices support

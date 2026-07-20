@@ -35,6 +35,9 @@ if "request_data" not in st.session_state:
 if "error_count" not in st.session_state:
     st.session_state.error_count = 0
 
+if "actions" not in st.session_state:
+    st.session_state.actions = []   # 🔥 NEW: track self-healing actions
+
 # -------------------------------
 # Helper Functions
 # -------------------------------
@@ -56,7 +59,7 @@ def get_metrics():
 # Header
 # -------------------------------
 st.title("🚀 AI Platform Deployment Dashboard")
-st.caption("Monitor • Predict • Observe • Automate")
+st.caption("Monitor • Predict • Observe • Self-Heal 🤖")
 
 # -------------------------------
 # Metrics
@@ -103,13 +106,20 @@ if st.button("Predict"):
         data = res.json()
 
         prediction = data.get("prediction", "Unknown")
+        action = data.get("action", "No Action")  # 🔥 NEW
         severity = data.get("severity", "Normal")
         confidence = data.get("confidence", "0.0")
 
-        col1, col2, col3 = st.columns(3)
+        col1, col2, col3, col4 = st.columns(4)
         col1.success(f"Prediction: {prediction}")
         col2.warning(f"Severity: {severity}")
         col3.info(f"Confidence: {confidence}")
+
+        # 🔥 SHOW SELF-HEAL ACTION
+        if "Restarting" in action:
+            col4.error(f"⚙️ Action: {action}")
+        else:
+            col4.success(f"⚙️ Action: {action}")
 
         st.caption(f"⚡ Response Time: {latency} ms")
 
@@ -119,6 +129,7 @@ if st.button("Predict"):
             "Input": text,
             "Prediction": prediction,
             "Severity": severity,
+            "Action": action,
             "Latency (ms)": latency
         })
 
@@ -128,6 +139,13 @@ if st.button("Predict"):
             "latency": latency
         })
 
+        # Save actions separately
+        if action != "System stable ✅":
+            st.session_state.actions.append({
+                "time": datetime.now().strftime("%H:%M:%S"),
+                "action": action
+            })
+
     except:
         st.session_state.error_count += 1
         st.error("API not reachable ❌")
@@ -135,7 +153,7 @@ if st.button("Predict"):
 st.divider()
 
 # -------------------------------
-# 📊 Live Trend Chart
+# 📈 Live Trend Chart
 # -------------------------------
 st.subheader("📈 Request Latency Trend")
 
@@ -144,6 +162,19 @@ if st.session_state.request_data:
     st.line_chart(df.set_index("time"))
 else:
     st.info("No request data yet...")
+
+st.divider()
+
+# -------------------------------
+# ⚙️ Self-Healing Actions Log
+# -------------------------------
+st.subheader("⚙️ Self-Healing Actions")
+
+if st.session_state.actions:
+    df_actions = pd.DataFrame(st.session_state.actions)
+    st.dataframe(df_actions, use_container_width=True)
+else:
+    st.info("No self-healing actions triggered yet")
 
 st.divider()
 
@@ -189,4 +220,4 @@ st.divider()
 # -------------------------------
 # Footer
 # -------------------------------
-st.caption("Built with FastAPI • Streamlit • Docker • CI/CD")
+st.caption("Built with FastAPI • Streamlit • Docker • Self-Healing ⚙️")
